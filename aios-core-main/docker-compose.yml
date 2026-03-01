@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  aios-core-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aios-core-agent
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      # Add other environment variables as needed here
+    volumes:
+      - ./.aios:/app/.aios
+      # Keep local configurations mounted
